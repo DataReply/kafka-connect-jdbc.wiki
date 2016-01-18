@@ -37,7 +37,7 @@ Accept: application/json
        "tasks.max": "1",
        "incrementing.column.name": "id",
        "topic.prefix": "test-mysql-jdbc-",
-       "table.types": "TABLE,VIEWS"
+       "table.types": "TABLE,VIEW"
    }
 }
 ```
@@ -58,7 +58,7 @@ Accept: application/json
        "tasks.max": "1",
        "incrementing.column.name": "id",
        "topic.prefix": "test-mysql-jdbc-",
-       "table.types": "TABLE,VIEWS"
+       "table.types": "TABLE,VIEW"
    },
     "tasks": [
         { "connector": "kafka-connect-jdbc", "task": 1 }
