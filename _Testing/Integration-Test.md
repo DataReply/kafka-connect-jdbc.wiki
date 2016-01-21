@@ -3,14 +3,9 @@
 After our good results with Dev tests we started trying to ingest semi-real data from the Magento db (MySQL) in order to test if all the incrementing/timestamp functionalities of the connector worked properly. In this description, we'll talk about the timestamp functionality in the Magento db where each entries in the tables has a field named `updated_at` filled with a timestamp that cannot be `NULL`. 
 
 ### Note
-If you want to use the timestamp mode for a table, you need to provide a colum (created with `IS NULLABLE = NO` property) with timestamp values.
+If you want to use the timestamp mode for a table, you need to provide a colum (created with `IS NULLABLE = NO` property) with timestamp values (See the assumptions page for clarifications).
 
 ## What we did - Setup part
-After the creation of the database we insert a table named `atlas_test` with this structure inside:
-```ini
-"INSERT INTO atlas_test VALUES({id},TIMESTAMP '{time}','{name}',{age},'{adress}','{salary}');"
-```
-
 Then we made a configuration JSON in order to load data from this database. This file was sended through the [Kafka Rest API](http://kafka.apache.org/documentation.html#connect_rest) and contains the following settings:
 
 ```ini
@@ -18,22 +13,19 @@ Then we made a configuration JSON in order to load data from this database. This
    "name": "kafka-connect-jdbc",
    "config": {
        "connector.class": "io.confluent.connect.jdbc.JdbcSourceConnector",
-       "connection.url": "jdbc:postgresql://devatlodpdata02:5432/ATLAS_TEST?user=atlas&password=atlas",
-       "mode": "incrementing",
+       "connection.url": "jdbc:mysql://10.240.8.110:3306/bi_view?user=biv_usr&password=BIU4LAS#",
+       "mode": "timestamp",
        "tasks.max": "1",
-       "incrementing.column.name": "id",
-       "topic.prefix": "test-postgresql-jdbc-"
+       "timestamp.column.name": "updated_at",
+       "table.whitelist": "v_bi_coupon,v_bi_coupon_rule,v_bi_creditmemo,v_bi_customer,v_bi_customer_address,v_bi_invoice,v_bi_logistic,v_bi_order,v_bi_order_item,v_bi_product,v_bi_product_promotion,v_bi_promotion_discount",
+       "topic.prefix": "raw-usr-mgt-",
+       "table.types": "TABLE,VIEW"
    }
 }
 ```
 
-The first few settings are common settings you'll specify for all connectors. The `connection.url` specifies the database to connect to, in this case a local PostreSQL database file. The mode indicates how we want to query the data. In this case, we have an auto-incrementing unique ID, so we select incrementing mode and set `incrementing.column.name`. In this mode, each query for new data will only return rows with IDs larger than the maximum ID seen in previous queries. Finally, we can control the names of the topics that each table's output is sent to with the `topic.prefix` setting. Since we only have one table, the only output topic in this example will be **test-postgresql-jdbc-atlas_test**.
+The first few settings are common settings you'll specify for all connectors. The `connection.url` specifies the database to connect to, in this case a the Magento (MySQL) database. The mode indicates how we want to query the data. In this case, we have a timestamp, so we select timestamp mode and set `timestamp.column.name`. In this mode, each query for new data will only return rows with modifications on the `updated_at` field. Finally, we can control the names of the topics that each table's output is sent to with the `topic.prefix` setting.
 
-After starting the Distributed version of the JDBC connector, in order to check that it has copied the data that was present when we started Kafka Connect, we also started a console consumer, reading from the beginning of the topic:
-
-```ini
-$ ./bin/kafka-avro-console-consumer --new-consumer --bootstrap-server localhost:9091 --topic test-postgresql-jdbc-atlas_test --from-beginning
-```
 
 ## Offset management and fault tolerance testing
 Now, keeping the consumer process running, we added thousand of records into the database. For doing that we made a python script that generate random row records into the PostreSQL db.
