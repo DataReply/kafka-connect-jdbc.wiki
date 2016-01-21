@@ -10,5 +10,5 @@ During the normal running of the connector could happen to get into errors. Most
 
 If a normal restart of the connector service through the command `sudo service supervisorctl restart all` and a new push of the configuration with the REST API doesn't work, we suggest to stop the service with `sudo service supervisorctl stop all` and then delete the `connect-configs` and the `connect-offset`.
 
-After service restart both of topics will be automatically create again. An important thing is to check that the `connect-offset` topic has the right partitions number (generally more than one). If this is not, add through the **Kafka Dashboard** (port 9000) more partition.
+After service restart both of topics will be automatically create again. An important thing is to check that the `connect-offset` topic has the right partitions number (generally more than one). If this is not, add through the **Kafka Dashboard** (port 9000) more partitions.
 
