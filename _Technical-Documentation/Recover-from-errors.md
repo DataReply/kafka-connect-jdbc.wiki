@@ -7,3 +7,6 @@ During the normal running of the connector could happen to get into errors. Most
 * **Offsets errors:** for internal errors due to Exceptions could happen that the offsets saved into the topic named `connect-offset` becomes wrong;
 
 ## Restart the JDBC connector after errors
+
+If a normal restart of the connector service through the command `sudo service supervisorctl restart all` and a new push of the configuration with the REST API doesn't work, we suggest to stop the service with `sudo service supervisorctl stop all` and then delete offsets topic and configuration topic.
+
