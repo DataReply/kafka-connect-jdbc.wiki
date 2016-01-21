@@ -1,2 +1,2 @@
-## Magento tables assumptions
+## Restart the JDBC connector after errors
 
