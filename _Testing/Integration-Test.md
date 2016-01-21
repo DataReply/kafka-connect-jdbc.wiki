@@ -1,6 +1,6 @@
 # Integration Tests
 
-After our good results with the Dev tests we started trying to ingest semi-real data from the Magento db (MySQL) in order to test if all the incrementing/timestamp functionalities of the connector works properly. In this description, we'll talk about the timestamp functionality in the Magento db where each entries in the tables had a field named `updated_at` filled with a timestamp that cannot be `NULL`. 
+After our good results with Dev tests we started trying to ingest semi-real data from the Magento db (MySQL) in order to test if all the incrementing/timestamp functionalities of the connector worked properly. In this description, we'll talk about the timestamp functionality in the Magento db where each entries in the tables has a field named `updated_at` filled with a timestamp that cannot be `NULL`. 
 
 ### Note
 You can use your favorite database instead of PostgreSQL, but adjust the **connection.url** setting for your database. This Platform includes JDBC drivers for SQLite, PostgreSQL and MySQL, but if you're using a different database you'll also need to make sure the JDBC driver is available on the Kafka Connect process's CLASSPATH.
