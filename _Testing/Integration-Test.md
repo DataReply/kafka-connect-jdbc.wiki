@@ -1,4 +1,5 @@
-# Dev tests
+# Integration Test
+
 To test if all the incrementing/timestamp functionalities of the connector works properly, we copied different tables from local SQLite, PostgreSQL and MySQL databases. In this description, we'll talk about the incrementing functionality in the PostrgeSQL where each entries in the tables are assigned a unique ID and are not modified after creation.
 
 ### Note
