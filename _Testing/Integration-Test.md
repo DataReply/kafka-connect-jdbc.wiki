@@ -27,12 +27,4 @@ Then we made a configuration JSON in order to load data from this database. This
 The first few settings are common settings you'll specify for all connectors. The `connection.url` specifies the database to connect to, in this case a the Magento (MySQL) database. The mode indicates how we want to query the data. In this case, we have a timestamp, so we select timestamp mode and set `timestamp.column.name`. In this mode, each query for new data will only return rows with modifications on the `updated_at` field. Finally, we can control the names of the topics that each table's output is sent to with the `topic.prefix` setting.
 
 
-## Offset management and fault tolerance testing
-Now, keeping the consumer process running, we added thousand of records into the database. For doing that we made a python script that generate random row records into the PostreSQL db.
-We generate records for hours, stopping and starting again sometimes the JDBC connector (or killing badly it shoutting down all of the other services) in order to see if the old entries were not repeated. Example on the consumer process:
-
-```ini
-{"id":3,"time":{"string":"11/30/2015  4:15:24 PM"},"name":{"string":"cathy"},"age":{"int":"25"},"adress":{"string":"adress_example"},"salary":{"int":"50000"}}
-```
-
-So with this test we ensure that the including offset management and fault tolerance, work with the JDBC connector. It is possible to restart and kill the processes and they will pick up where they left off, copying only new data (as defined by the mode setting).
+We mantained the connector running for days, stopping and starting again sometimes (or killing badly it shoutting down all of the other services) in order to see if the old entries were not repeated. All worked fine.
