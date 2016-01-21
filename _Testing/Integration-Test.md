@@ -3,7 +3,7 @@
 After our good results with Dev tests we started trying to ingest semi-real data from the Magento db (MySQL) in order to test if all the incrementing/timestamp functionalities of the connector worked properly. In this description, we'll talk about the timestamp functionality in the Magento db where each entries in the tables has a field named `updated_at` filled with a timestamp that cannot be `NULL`. 
 
 ### Note
-If you want to use the timestamp mode for a table, you need to provide a colum with timestamp values created with `IS NULLABLE = NO` property.
+If you want to use the timestamp mode for a table, you need to provide a colum (created with `IS NULLABLE = NO` property) with timestamp values.
 
 ## What we did - Setup part
 After the creation of the database we insert a table named `atlas_test` with this structure inside:
