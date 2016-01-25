@@ -24,7 +24,7 @@ We made a configuration JSON in order to load data from this database. This file
 }
 ```
 
-The first few settings are common settings you'll specify for all connectors. The `connection.url` specifies the database to connect to, in this case a the Magento (MySQL) database. The mode indicates how we want to query the data. In this case, we have a timestamp, so we select timestamp mode and set `timestamp.column.name`. In this mode, each query for new data will only return rows with modifications on the `updated_at` field. Finally, we can control the names of the topics that each table's output is sent to with the `topic.prefix` setting.
+The first few settings are common settings you'll specify for all connectors. The `connection.url` specifies the database to connect to, in this case the Magento (MySQL) database. The mode indicates how we want to query the data. In this case, we have a timestamp, so we select timestamp mode and set `timestamp.column.name`. In this mode, each query for new data will only return rows with modifications on the `updated_at` field. Finally, we can control the names of the topics that each table's output is sent to with the `topic.prefix` setting.
 
 
 We mantained the connector running for days, stopping and starting again sometimes (or killing badly it shoutting down all of the other services) in order to see if the old entries were not repeated. 
