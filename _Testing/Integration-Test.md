@@ -6,7 +6,7 @@ After our good results with Dev tests we started trying to ingest semi-real data
 If you want to use the timestamp mode for a table, you need to provide a colum (created with `IS NULLABLE = NO` property) with timestamp values (See the assumptions page for clarifications).
 
 ## What we did - Setup part
-Then we made a configuration JSON in order to load data from this database. This file was sended through the [Kafka Rest API](http://kafka.apache.org/documentation.html#connect_rest) and contains the following settings:
+We made a configuration JSON in order to load data from this database. This file was sended through the [Kafka Rest API](http://kafka.apache.org/documentation.html#connect_rest) and contains the following settings:
 
 ```ini
 {
