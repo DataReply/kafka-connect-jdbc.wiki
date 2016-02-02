@@ -4,12 +4,25 @@ The JDBC connector allows you to import data from any relational database with a
 Data is loaded by periodically executing a SQL query and creating an output record for each row in the result set. By default, all tables in a database are copied, each to its own output topic. The database is monitored for new or deleted tables and adapts automatically. When copying data from a table, the connector can load only new or modified rows by specifying which columns should be used to detect new or modified data.
 
 
-## Build the project
-Build the project is really easy, just need a recent version of Kafka and Maven.
+## Building
+This section outlines the build process of the connector.
 
-1. clone the project from [github](https://github.com/confluentinc/kafka-connect-jdbc)   (put the sky one after)
-2. with your console go inside the created folder and then type: `mvn clean package -DskipTests`
-3. go inside the folder named `target` and take the .jar
+### Requirements
+* Maven3
+
+The connector is a Java program and it's built with Maven using the standard lifecycle phases.
+
+
+### Build
+To build the project, change directory to the root directory of the connector and:
+* mvn clean
+* mvn package
+
+After the build, in the folder ```target``` you will find the generated jar:
+* kafka-connect-jdbc-1.0.jar
+* kafka-connect-jdbc-1.0-with-dependencies.jar
+
+The generated jar should be added to the java classpath in order to be used as a connector.
 
 ## Paths
 Distributed default values:
