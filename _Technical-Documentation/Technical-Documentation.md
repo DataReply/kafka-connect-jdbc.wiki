@@ -69,7 +69,3 @@ The class executes queries against a specific table. Implementations handle diff
 * incremental loads using auto incrementing IDs
 * incremental loads using timestamps
 * custom queries instead of copying whole tables
-
-
-## Javadoc
-Sooooooon
